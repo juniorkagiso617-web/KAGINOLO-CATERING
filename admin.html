@@ -187,51 +187,52 @@ footer{text-align:center;padding:30px;color:#777;font-size:10px;letter-spacing:2
     </div>
   </section>
 
-  <section id="page-specials" class="page hidden">
-    <div class="panel">
-      <h2>Weekly Specials</h2>
-      <p class="muted">This section is reserved for genuine weekly offers and member promotions.</p>
-      <div class="empty">COMING IN THE NEXT DEVELOPMENT PHASE</div>
-    </div>
-  </section>
+ <section id="page-specials" class="page hidden">
+  <div class="panel">
+    <h2>Weekly Specials</h2>
+    <p class="muted">Create and manage genuine KAGINOLO offers.</p>
 
-  <section id="page-enquiries" class="page hidden">
-    <div class="panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-        <div>
-          <h2>Customer Enquiries</h2>
-          <p class="muted">View requests submitted through the KAGINOLO website.</p>
-        </div>
-        <button class="secondary" id="refresh-enquiries">REFRESH</button>
-      </div>
-      <div class="grid" style="margin-top:18px">
-        <div class="stat"><span class="muted">Total enquiries</span><strong id="total-enquiries">0</strong></div>
-      </div>
-      <div id="enquiries-message" class="status">Enquiries will appear here.</div>
-      <div id="enquiries-list"></div>
-    </div>
-  </section>
+    <form id="special-form">
+      <label>Special name</label>
+      <input id="special-name" required placeholder="e.g. Weekend Family Special">
 
-  <section id="page-feedback" class="page hidden">
-    <div class="panel">
-      <h2>KAGINOLO Taste Test</h2>
-      <p class="muted">Customer feedback and taste-test results will appear here once connected.</p>
-      <div class="empty">COMING IN THE NEXT DEVELOPMENT PHASE</div>
-    </div>
-  </section>
+      <label>Description</label>
+      <textarea id="special-description"></textarea>
 
-  <section id="page-content" class="page hidden">
-    <div class="panel">
-      <h2>Website Content</h2>
-      <p class="muted">Website text, gallery and other content controls will be developed here.</p>
-      <div class="empty">COMING IN THE NEXT DEVELOPMENT PHASE</div>
-    </div>
-  </section>
+      <label>Special day</label>
+      <input id="special-day" required placeholder="e.g. Saturday">
+
+      <label>Price (R)</label>
+      <input id="special-price" type="number" min="0" step="0.01">
+
+      <label>Expiry date (optional)</label>
+      <input id="special-expiry" type="date">
+
+      <label>Special photo</label>
+      <input id="special-photo" type="file" accept="image/jpeg,image/png,image/webp">
+
+      <label class="check-row">
+        <input id="special-members" type="checkbox">
+        Members-only offer
+      </label>
+
+      <label class="check-row">
+        <input id="special-published" type="checkbox">
+        Publish this special
+      </label>
+
+      <button type="submit">SAVE SPECIAL</button>
+    </form>
+
+    <div id="special-message" class="status">Ready.</div>
+  </div>
+
+  <div class="panel">
+    <h2>Saved Specials</h2>
+    <button class="secondary" id="refresh-specials">REFRESH</button>
+    <div id="specials-list"></div>
+  </div>
 </section>
-</main>
-
-<footer>KAGINOLO CATERING SOLUTION · PRIVATE ADMINISTRATION</footer>
-
 <script>
 const SUPABASE_URL = "https://psmsmscsfcaetyayqkty.supabase.co";
 const SUPABASE_KEY = "sb_publishable_nc6RlN8ZAEzEnGbw_u-oXg_J8Www63k";

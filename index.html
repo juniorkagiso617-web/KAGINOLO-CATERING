@@ -1,307 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11100e">
+<meta name="theme-color" content="#111111">
 
-<title>KAGINOLO | Catering Solution</title>
-<meta name="description" content="KAGINOLO Catering. Beautifully prepared sharing platters and catering for gatherings, celebrations and special occasions.">
+<title>KAGINOLO | Premium Catering</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="KAGINOLO Catering — beautifully prepared platters and catering for gatherings, celebrations and special occasions.">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --black:#11100e;
-  --dark:#171613;
-  --panel:#1d1b17;
-  --cream:#f2eee6;
-  --muted:#aaa397;
-  --gold:#c4a477;
-  --gold-light:#dfc49b;
-  --line:rgba(196,164,119,.22);
-  --serif:'Playfair Display',Georgia,serif;
-  --sans:'DM Sans',Arial,sans-serif;
+:root{
+  --black:#111111;
+  --dark:#191919;
+  --panel:#202020;
+  --gold:#c6a66f;
+  --gold-light:#e0c99d;
+  --cream:#f3eee5;
+  --muted:#aaa49a;
+  --line:rgba(198,166,111,.25);
 }
 
-* {
+*{
   margin:0;
   padding:0;
   box-sizing:border-box;
 }
 
-html {
-  scroll-behavior:smooth;
-  scroll-padding-top:90px;
-}
+html{scroll-behavior:smooth}
 
-body {
+body{
   background:var(--black);
   color:var(--cream);
-  font-family:var(--sans);
-  line-height:1.7;
-  -webkit-font-smoothing:antialiased;
+  font-family:Arial,sans-serif;
+  line-height:1.6;
 }
 
-img {
-  display:block;
-  max-width:100%;
-}
-
-a {
-  color:inherit;
-  text-decoration:none;
-}
-
-button,input,select,textarea {
-  font:inherit;
-}
-
-.container {
-  width:min(1180px,88%);
-  margin:auto;
-}
+a{color:inherit}
+img{display:block;max-width:100%}
 
 /* HEADER */
 
-header {
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:rgba(17,16,14,.96);
-  backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--line);
-}
-
-.header-inner {
-  width:min(1320px,90%);
+header{
   min-height:88px;
-  margin:auto;
+  padding:20px 7%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:30px;
+  background:#101010;
+  border-bottom:1px solid var(--line);
 }
 
-.logo {
-  font-family:var(--serif);
+.logo{
+  font-family:Georgia,serif;
   font-size:25px;
   letter-spacing:5px;
-  line-height:1.2;
-  white-space:nowrap;
+  font-weight:bold;
+  color:var(--cream);
 }
 
-.logo span {
+.logo span{
   display:block;
   text-align:center;
-  font-family:var(--sans);
-  font-size:8px;
-  letter-spacing:5px;
+  font:10px Arial,sans-serif;
+  letter-spacing:6px;
   color:var(--gold);
-  margin-top:7px;
+  margin-top:5px;
 }
 
-nav {
+nav{
   display:flex;
-  align-items:center;
-  gap:30px;
+  gap:25px;
+  flex-wrap:wrap;
 }
 
-nav a {
-  color:#d0c9bd;
+nav a{
+  text-decoration:none;
+  color:#ded8ce;
   font-size:10px;
-  font-weight:600;
-  letter-spacing:1.7px;
-  transition:color .25s;
+  letter-spacing:2px;
+  transition:color .2s;
 }
 
-nav a:hover {
-  color:var(--gold-light);
-}
+nav a:hover{color:var(--gold)}
 
 /* BUTTONS */
 
-.button {
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  min-height:50px;
-  padding:0 25px;
+.btn{
+  display:inline-block;
   background:var(--gold);
-  color:#17140f;
-  border:1px solid var(--gold);
+  color:#171717;
+  padding:16px 27px;
+  text-decoration:none;
   font-size:10px;
-  font-weight:700;
-  letter-spacing:1.8px;
-  transition:all .25s;
+  font-weight:bold;
+  letter-spacing:2px;
+  transition:.2s;
+  border:1px solid var(--gold);
   cursor:pointer;
 }
 
-.button:hover {
+.btn:hover{
   background:transparent;
-  color:var(--gold-light);
+  color:var(--gold);
 }
 
-.button-outline {
-  background:transparent;
-  color:var(--cream);
-  border-color:rgba(242,238,230,.35);
-}
-
-.button-outline:hover {
-  border-color:var(--gold);
-  color:var(--gold-light);
-}
-
-.button:disabled {
+.btn:disabled{
   opacity:.6;
   cursor:not-allowed;
 }
 
 /* HERO */
 
-.hero {
-  position:relative;
-  min-height:680px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
+.hero{
+  min-height:650px;
+  display:flex;
   align-items:center;
-  gap:55px;
-  padding:85px 7%;
-  overflow:hidden;
+  padding:90px 9%;
   background:
-    radial-gradient(ellipse at 10% 50%,#28231b 0%,transparent 55%),
-    #11100e;
+    linear-gradient(90deg,rgba(8,8,8,.94),rgba(8,8,8,.65),rgba(8,8,8,.3)),
+    url('https://images.unsplash.com/photo-1547592180-85f173990554?w=1800') center/cover;
 }
 
-.hero-copy {
-  max-width:590px;
-  margin-left:auto;
-  padding:25px 0;
-}
+.hero-content{max-width:650px}
 
-.eyebrow {
+.eyebrow{
   color:var(--gold);
   font-size:10px;
-  font-weight:600;
+  letter-spacing:5px;
+  text-transform:uppercase;
+}
+
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(48px,8vw,88px);
+  font-weight:normal;
+  line-height:1.05;
+  margin:25px 0;
+}
+
+.hero h1 span{color:var(--gold-light)}
+
+.hero p{
+  max-width:480px;
+  color:#d0cbc2;
+  font-size:14px;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.hero-note{
+  display:block;
+  margin-top:25px;
+  color:#c0b9ad;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* GENERAL SECTIONS */
+
+section{padding:95px 8%}
+
+.section-heading{
+  text-align:center;
+  max-width:680px;
+  margin:0 auto 50px;
+}
+
+.section-heading small{
+  color:var(--gold);
+  font-size:10px;
   letter-spacing:4px;
   text-transform:uppercase;
 }
 
-.hero h1 {
-  font-family:var(--serif);
-  font-size:clamp(55px,7vw,94px);
-  font-weight:400;
-  line-height:1.06;
-  letter-spacing:-2px;
-  margin:25px 0;
+.section-heading h2{
+  font-family:Georgia,serif;
+  font-size:clamp(32px,5vw,46px);
+  font-weight:normal;
+  margin:14px 0;
 }
 
-.hero h1 span {
-  color:var(--gold-light);
-  font-style:italic;
-}
-
-.hero-copy > p {
-  max-width:460px;
-  color:#c2bbaf;
-  font-size:14px;
-  line-height:2;
-  margin-bottom:32px;
-}
-
-.hero-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:13px;
-}
-
-.hero-note {
-  display:block;
-  margin-top:45px;
-  color:#918a7e;
-  font-size:9px;
-  letter-spacing:2.5px;
-}
-
-.hero-photo {
-  width:100%;
-  max-width:620px;
-  height:500px;
-  margin-right:auto;
-  position:relative;
-  overflow:hidden;
-  background:#27231d;
-  border:1px solid rgba(196,164,119,.25);
-}
-
-.hero-photo img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center;
-}
-
-.hero-photo::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(0deg,rgba(0,0,0,.2),transparent 45%);
-  pointer-events:none;
-}
-
-.photo-caption {
-  position:absolute;
-  bottom:18px;
-  left:20px;
-  z-index:2;
-  color:#fff;
-  font-size:9px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-}
-
-/* INTRO STRIP */
-
-.intro-strip {
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  background:#171613;
-  padding:22px 5%;
-  text-align:center;
-  color:var(--gold-light);
-  font-size:9px;
-  letter-spacing:3px;
-}
-
-/* SECTIONS */
-
-section {
-  padding:105px 0;
-}
-
-.section-heading {
-  max-width:700px;
-  margin:0 auto 55px;
-  text-align:center;
-}
-
-.section-heading h2 {
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(35px,5vw,53px);
-  line-height:1.2;
-  margin:15px 0;
-}
-
-.section-heading p {
-  max-width:570px;
-  margin:auto;
+.section-heading p{
   color:var(--muted);
   font-size:13px;
   line-height:2;
@@ -309,93 +191,58 @@ section {
 
 /* ABOUT */
 
-.about {
+.about{
   background:var(--black);
+  text-align:center;
 }
 
-.about-layout {
-  display:grid;
-  grid-template-columns:.8fr 1.2fr;
-  gap:90px;
-  align-items:center;
-}
-
-.about-label {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:3px;
-  margin-bottom:18px;
-}
-
-.about h2 {
-  font-family:var(--serif);
-  font-size:clamp(38px,5vw,58px);
-  font-weight:400;
-  line-height:1.2;
-}
-
-.about-copy {
-  border-left:1px solid var(--gold);
-  padding-left:35px;
-}
-
-.about-copy p {
-  color:#c4bdb1;
-  font-size:14px;
-  line-height:2.1;
-  margin-bottom:17px;
-}
-
-.about-signature {
-  color:var(--gold-light);
-  font-family:var(--serif);
-  font-style:italic;
+.about-copy{
+  max-width:720px;
+  margin:auto;
+  color:#c1bbb1;
+  font-family:Georgia,serif;
   font-size:19px;
-  margin-top:25px;
+  line-height:2;
 }
 
 /* SERVICES */
 
-.services {
-  background:#191814;
-  border-top:1px solid rgba(255,255,255,.04);
-  border-bottom:1px solid rgba(255,255,255,.04);
-}
+.services{background:#181818}
 
-.service-grid {
+.service-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:18px;
 }
 
-.service-card {
-  min-height:245px;
-  padding:35px 30px;
-  background:#201e19;
+.service-card{
   border:1px solid var(--line);
-  transition:border-color .25s,transform .25s;
+  background:#1d1d1d;
+  padding:38px 25px;
+  text-align:center;
+  transition:transform .2s,border-color .2s;
 }
 
-.service-card:hover {
-  border-color:var(--gold);
+.service-card:hover{
   transform:translateY(-4px);
+  border-color:var(--gold);
 }
 
-.service-number {
+.service-number{
   color:var(--gold);
-  font-family:var(--serif);
-  font-size:23px;
-  margin-bottom:25px;
-}
-
-.service-card h3 {
-  font-family:var(--serif);
+  font-family:Georgia,serif;
   font-size:25px;
-  font-weight:400;
-  margin-bottom:12px;
+  margin-bottom:18px;
 }
 
-.service-card p {
+.service-card h3{
+  font-family:Georgia,serif;
+  font-size:23px;
+  font-weight:normal;
+  margin-bottom:13px;
+}
+
+.service-card p{
   color:var(--muted);
   font-size:12px;
   line-height:2;
@@ -403,688 +250,567 @@ section {
 
 /* MENU */
 
-.menu-section {
-  background:var(--black);
-}
+.menu-section{background:#111}
 
-.menu-section .section-heading {
-  margin-bottom:60px;
-}
-
-.menu-grid {
+.menu-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
-  gap:28px;
+  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+  gap:24px;
 }
 
-.menu-card {
-  background:#191814;
+.menu-card{
+  background:#1d1d1d;
   border:1px solid var(--line);
   overflow:hidden;
-  transition:transform .25s,border-color .25s;
 }
 
-.menu-card:hover {
-  transform:translateY(-5px);
-  border-color:rgba(196,164,119,.6);
-}
-
-.menu-image {
-  width:100%;
-  aspect-ratio:1.25/1;
-  overflow:hidden;
-  background:#24211b;
+.menu-image{
+  height:220px;
+  background:#29251e;
   display:flex;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   color:var(--gold);
-  font-family:var(--serif);
-  font-size:17px;
+  font-family:Georgia,serif;
+  font-size:18px;
   letter-spacing:4px;
 }
 
-.menu-image img {
+.menu-image img{
   width:100%;
   height:100%;
   object-fit:cover;
-  transition:transform .5s;
 }
 
-.menu-card:hover .menu-image img {
-  transform:scale(1.035);
-}
+.menu-info{padding:25px}
 
-.menu-info {
-  padding:27px 28px 30px;
-}
-
-.menu-category {
-  color:var(--gold);
-  font-size:9px;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
+.menu-info h3{
+  font-family:Georgia,serif;
+  font-size:23px;
+  font-weight:normal;
   margin-bottom:12px;
 }
 
-.menu-info h3 {
-  font-family:var(--serif);
-  font-size:26px;
-  font-weight:400;
-  line-height:1.3;
-  margin-bottom:13px;
-}
-
-.menu-description {
-  color:#b6afa3;
+.menu-info p{
+  color:var(--muted);
   font-size:12px;
   line-height:1.9;
-  margin-bottom:15px;
+  margin:8px 0;
 }
 
-.menu-serves {
-  color:#d2c8b8;
-  font-size:10px;
-  letter-spacing:1.3px;
-  text-transform:uppercase;
-  margin-top:17px;
+.menu-price{
+  color:var(--gold-light)!important;
+  font-size:21px!important;
+  font-weight:bold;
+  margin-top:17px!important;
 }
 
-.menu-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  border-top:1px solid var(--line);
-  margin-top:22px;
-  padding-top:20px;
-}
-
-.menu-price {
-  color:var(--gold-light);
-  font-family:var(--serif);
-  font-size:27px;
-}
-
-.menu-notice {
+.menu-notice{
   grid-column:1/-1;
   text-align:center;
-  padding:35px;
   color:var(--muted);
   font-size:13px;
+  padding:25px;
 }
 
-/* GALLERY */
+/* WEEKLY SPECIALS */
 
-.gallery-section {
+.specials-section{
   background:#191814;
-}
-
-.gallery-grid {
-  display:grid;
-  grid-template-columns:1.2fr 1fr 1fr;
-  gap:17px;
-}
-
-.gallery-item {
-  position:relative;
-  height:310px;
-  overflow:hidden;
-  background:#24211b;
-}
-
-.gallery-item img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .5s;
-}
-
-.gallery-item:hover img {
-  transform:scale(1.04);
-}
-
-.gallery-item::after {
-  content:"";
-  position:absolute;
-  inset:40% 0 0;
-  background:linear-gradient(transparent,rgba(0,0,0,.72));
-  pointer-events:none;
-}
-
-.gallery-label {
-  position:absolute;
-  z-index:2;
-  bottom:20px;
-  left:20px;
-  color:#fff;
-  font-family:var(--serif);
-  font-size:19px;
-}
-
-/* DELIVERY */
-
-.delivery {
-  padding:85px 7%;
-  text-align:center;
-  background:
-    radial-gradient(ellipse at center,#282319 0%,#171613 70%);
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
 }
 
-.delivery h2 {
-  font-family:var(--serif);
-  font-size:clamp(36px,5vw,53px);
-  font-weight:400;
-  margin:15px 0;
+.specials-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
 }
 
-.delivery p {
+.special-card{
+  background:#201e19;
+  border:1px solid var(--line);
+  overflow:hidden;
+}
+
+.special-card img{
+  width:100%;
+  aspect-ratio:1.25/1;
+  object-fit:cover;
+  background:#24211b;
+}
+
+.special-card-body{padding:24px}
+
+.special-kicker{
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.special-card h3{
+  font-family:Georgia,serif;
+  font-weight:400;
+  font-size:25px;
+  margin:10px 0;
+}
+
+.special-card p{
   color:#bcb4a8;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.special-price{
+  font-family:Georgia,serif;
+  font-size:26px;
+  color:var(--gold-light);
+  margin-top:14px;
+}
+
+.special-empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+
+.specials-section .section-heading{margin-bottom:45px}
+
+/* GALLERY */
+
+.gallery-section{background:#191919}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.gallery-item{
+  position:relative;
+  min-height:260px;
+  background:#29251e;
+  overflow:hidden;
+}
+
+.gallery-item img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  transition:transform .5s;
+}
+
+.gallery-item:hover img{transform:scale(1.04)}
+
+.gallery-item.image-fallback::after{
+  content:"KAGINOLO";
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-family:Georgia,serif;
+  font-size:18px;
+  letter-spacing:5px;
+  background:#29251e;
+}
+
+.gallery-label{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  padding:35px 18px 17px;
+  color:white;
+  font-family:Georgia,serif;
+  font-size:18px;
+  background:linear-gradient(transparent,rgba(0,0,0,.85));
+  z-index:1;
+}
+
+/* DELIVERY */
+
+.delivery{
+  background:#171717;
+  text-align:center;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.delivery h2{
+  font-family:Georgia,serif;
+  font-weight:normal;
+  font-size:clamp(32px,5vw,45px);
+  margin:18px 0;
+}
+
+.delivery p{
+  color:#c0b9ad;
   font-size:13px;
   line-height:2;
 }
 
-.delivery .areas {
+.delivery .areas{
   color:var(--gold-light);
-  font-size:10px;
-  letter-spacing:3px;
-  margin-top:18px;
+  letter-spacing:2px;
+  margin-top:12px;
 }
 
 /* CONTACT */
 
-.contact {
-  background:var(--black);
-}
-
-.contact-intro {
-  max-width:620px;
-  margin:0 auto;
+.contact{
+  background:#111;
   text-align:center;
 }
 
-.contact-intro h2 {
-  font-family:var(--serif);
-  font-size:clamp(37px,5vw,54px);
-  font-weight:400;
-  margin:15px 0;
-}
-
-.contact-intro p {
+.contact-copy{
+  max-width:570px;
+  margin:0 auto;
   color:var(--muted);
   font-size:13px;
   line-height:2;
 }
 
-.enquiry-form {
-  max-width:790px;
-  margin:48px auto 0;
-  padding:38px;
-  background:#191814;
-  border:1px solid var(--line);
+/* CUSTOMER ENQUIRY FORM */
+
+.enquiry-form{
+  max-width:760px;
+  margin:35px auto 0;
+  text-align:left;
 }
 
-.form-grid {
+.form-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:22px;
+  gap:20px;
 }
 
-.form-field {
+.form-field{
   display:flex;
   flex-direction:column;
-  gap:9px;
+  gap:8px;
 }
 
-.full-width {
-  grid-column:1/-1;
-}
+.full-width{grid-column:1/-1}
 
-.form-field label {
+.form-field label{
   color:var(--gold-light);
-  font-size:10px;
+  font-size:11px;
   letter-spacing:1px;
 }
 
 .form-field input,
 .form-field select,
-.form-field textarea {
+.form-field textarea{
   width:100%;
-  min-height:49px;
-  padding:13px 14px;
+  padding:14px;
+  background:#1d1d1d;
+  border:1px solid var(--line);
   color:var(--cream);
-  background:#11100e;
-  border:1px solid rgba(196,164,119,.25);
+  font:13px Arial,sans-serif;
   border-radius:0;
-  font-family:var(--sans);
-  font-size:13px;
 }
 
 .form-field input:focus,
 .form-field select:focus,
-.form-field textarea:focus {
+.form-field textarea:focus{
   outline:1px solid var(--gold);
-  border-color:var(--gold);
 }
 
-.form-field select option {
-  background:#191814;
-}
+.form-field select option{background:#1d1d1d}
 
-.form-field textarea {
-  min-height:130px;
+.form-field textarea{
   resize:vertical;
+  min-height:120px;
 }
 
-.delivery-notice {
-  margin:27px 0;
-  padding:18px 20px;
-  background:#211e18;
+.delivery-notice{
+  margin:25px 0;
+  padding:18px;
+  background:#1d1d1d;
   border-left:2px solid var(--gold);
-  color:#bcb4a8;
-  font-size:11px;
+  color:var(--muted);
+  font-size:12px;
   line-height:1.9;
 }
 
-.delivery-notice strong {
-  color:var(--gold-light);
-  letter-spacing:1px;
-}
+.delivery-notice strong{color:var(--gold-light)}
 
-#enquiry-message {
+#enquiry-message{
   margin-top:18px;
+  font-size:13px;
   color:var(--gold-light);
-  font-size:12px;
-  line-height:1.8;
 }
 
 /* FOOTER */
 
-footer {
-  padding:65px 20px 30px;
-  text-align:center;
-  background:#0b0b09;
+footer{
+  background:#090909;
   border-top:1px solid var(--line);
+  padding:50px 20px 30px;
+  text-align:center;
 }
 
-.footer-name {
-  font-family:var(--serif);
-  font-size:30px;
+.footer-name{
+  font-family:Georgia,serif;
+  font-size:27px;
   letter-spacing:6px;
+  color:var(--cream);
 }
 
-.footer-sub {
+.footer-sub{
   color:var(--gold);
-  font-size:8px;
-  letter-spacing:5px;
-  margin-top:8px;
-}
-
-.footer-line {
-  width:45px;
-  height:1px;
-  background:var(--gold);
-  margin:30px auto;
-}
-
-.footer-areas {
-  color:#d0c8bc;
   font-size:9px;
+  letter-spacing:5px;
+  margin:8px 0 25px;
+}
+
+.footer-areas{
+  color:#d0c8bc;
+  font-size:10px;
   letter-spacing:2px;
 }
 
-.footer-tagline {
-  color:#aaa397;
-  font-family:var(--serif);
-  font-style:italic;
-  font-size:16px;
-  margin:18px 0;
+.footer-tagline{
+  color:#aaa49a;
+  font-family:Georgia,serif;
+  font-size:14px;
+  margin:15px 0;
 }
 
-.footer-copy {
-  margin-top:35px;
-  color:#777168;
+.footer-copy{
+  color:#77736c;
   font-size:9px;
   letter-spacing:1px;
+  margin-top:22px;
 }
 
-/* RESPONSIVE */
+/* MOBILE */
 
-@media(max-width:900px) {
-  .hero {
-    gap:30px;
-    padding-left:6%;
-    padding-right:6%;
-  }
+@media(max-width:760px){
 
-  .hero-photo {
-    height:420px;
-  }
-
-  .about-layout {
-    gap:45px;
-  }
-
-  nav {
-    gap:17px;
-  }
-}
-
-@media(max-width:700px) {
-  .header-inner {
+  header{
     flex-direction:column;
+    gap:20px;
+    padding:23px 5%;
+  }
+
+  nav{
     justify-content:center;
-    gap:19px;
-    padding:20px 0 17px;
+    gap:16px;
   }
 
-  .logo {
-    font-size:23px;
-  }
+  nav a{font-size:9px}
 
-  nav {
-    width:100%;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:13px 19px;
-  }
-
-  nav a {
-    font-size:9px;
-  }
-
-  .hero {
-    grid-template-columns:1fr;
-    gap:35px;
-    padding:65px 7% 55px;
-  }
-
-  .hero-copy {
-    margin:0;
-  }
-
-  .hero h1 {
-    font-size:clamp(53px,13vw,76px);
-  }
-
-  .hero-photo {
-    max-width:none;
-    height:360px;
-    margin:0;
-  }
-
-  .hero-note {
-    margin-top:30px;
-  }
-
-  section {
-    padding:75px 0;
-  }
-
-  .container {
-    width:86%;
-  }
-
-  .about-layout {
-    grid-template-columns:1fr;
-    gap:30px;
-  }
-
-  .about-copy {
-    padding-left:22px;
-  }
-
-  .service-grid {
-    grid-template-columns:1fr;
-  }
-
-  .service-card {
-    min-height:auto;
-  }
-
-  .menu-grid {
-    grid-template-columns:1fr;
-  }
-
-  .menu-image {
-    aspect-ratio:1.2/1;
-  }
-
-  .gallery-grid {
-    grid-template-columns:1fr;
-  }
-
-  .gallery-item {
-    height:290px;
-  }
-
-  .form-grid {
-    grid-template-columns:1fr;
-  }
-
-  .full-width {
-    grid-column:auto;
-  }
-
-  .enquiry-form {
-    width:86%;
-    padding:23px 19px;
-  }
-
-  .delivery {
+  .hero{
+    min-height:570px;
     padding:70px 7%;
   }
+
+  section{padding:70px 7%}
+
+  .service-grid,
+  .gallery-grid{
+    grid-template-columns:1fr;
+  }
+
+  .gallery-item img{height:250px}
+
+  .service-card{padding:30px 22px}
+
+  .form-grid{grid-template-columns:1fr}
+
+  .full-width{grid-column:auto}
+
+  .enquiry-form{width:100%}
 }
 
-@media(max-width:380px) {
-  nav {
-    gap:12px;
-  }
-
-  nav a {
-    font-size:8px;
-    letter-spacing:1px;
-  }
-
-  .hero-photo {
-    height:290px;
-  }
-
-  .hero-actions .button {
-    width:100%;
-  }
+@media(max-width:700px){
+  .specials-grid{grid-template-columns:1fr}
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="header-inner">
-    <a href="#" class="logo">
-      KAGINOLO
-      <span>CATERING SOLUTION</span>
-    </a>
-
-    <nav>
-      <a href="#about">ABOUT</a>
-      <a href="#services">SERVICES</a>
-      <a href="#menu">MENU</a>
-      <a href="#gallery">GALLERY</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
+  <div class="logo">
+    KAGINOLO
+    <span>CATERING</span>
   </div>
+
+  <nav>
+    <a href="#about">ABOUT</a>
+    <a href="#services">SERVICES</a>
+    <a href="#menu">MENU</a>
+    <a href="#specials">SPECIALS</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
 </header>
 
 <main>
 
 <!-- HERO -->
 
-<section class="hero">
-  <div class="hero-copy">
+<div class="hero">
+  <div class="hero-content">
     <div class="eyebrow">THE ART OF GOOD FOOD</div>
 
     <h1>Made to be<br><span>shared.</span></h1>
 
     <p>
-      Thoughtfully prepared platters and catering for gatherings,
-      celebrations and moments worth bringing people together.
+      Thoughtfully prepared catering and beautifully presented
+      platters for gatherings, celebrations and moments worth remembering.
     </p>
 
-    <div class="hero-actions">
-      <a class="button" href="#menu">EXPLORE OUR MENU</a>
-      <a class="button button-outline" href="#contact">MAKE AN ENQUIRY</a>
-    </div>
+    <a class="btn" href="#menu">EXPLORE OUR MENU</a>
 
     <span class="hero-note">GOOD FOOD. BEAUTIFULLY SERVED.</span>
   </div>
-
-  <div class="hero-photo">
-    <img
-      src="https://kaginolo-catering.netlify.app/IMG_1436.jpeg"
-      alt="KAGINOLO Family Meat Platter"
-      fetchpriority="high"
-    >
-    <div class="photo-caption">THE KAGINOLO EXPERIENCE</div>
-  </div>
-</section>
-
-<div class="intro-strip">
-  THOUGHTFULLY PREPARED · BEAUTIFULLY PRESENTED · MADE TO BE SHARED
 </div>
 
 <!-- ABOUT -->
 
 <section class="about" id="about">
-  <div class="container about-layout">
-    <div>
-      <div class="about-label">OUR PHILOSOPHY</div>
-      <h2>More than<br>just food.</h2>
-    </div>
-
-    <div class="about-copy">
-      <p>
-        At KAGINOLO, we believe good food brings people together.
-        Every gathering deserves thoughtful preparation, generous
-        portions and a presentation that makes the moment feel special.
-      </p>
-
-      <p>
-        From sharing platters to catering for special occasions,
-        our focus is on creating enjoyable food experiences
-        worth remembering.
-      </p>
-
-      <div class="about-signature">The KAGINOLO experience.</div>
-    </div>
+  <div class="section-heading">
+    <small>OUR PHILOSOPHY</small>
+    <h2>More than just food.</h2>
   </div>
+
+  <p class="about-copy">
+    At KAGINOLO, every gathering deserves something special.
+    We bring people together through delicious food, thoughtful
+    presentation and a passion for memorable experiences.
+  </p>
 </section>
 
 <!-- SERVICES -->
 
 <section class="services" id="services">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">THE KAGINOLO EXPERIENCE</div>
-      <h2>Made for every occasion.</h2>
+  <div class="section-heading">
+    <small>THE KAGINOLO EXPERIENCE</small>
+    <h2>Made for every occasion.</h2>
+
+    <p>
+      Thoughtful food experiences for the moments that bring people together.
+    </p>
+  </div>
+
+  <div class="service-grid">
+
+    <article class="service-card">
+      <div class="service-number">01</div>
+      <h3>Sharing Platters</h3>
       <p>
-        Thoughtful food experiences for the moments
-        that bring people together.
+        Generous selections prepared for family, friends and guests.
       </p>
-    </div>
+    </article>
 
-    <div class="service-grid">
-      <article class="service-card">
-        <div class="service-number">01</div>
-        <h3>Sharing Platters</h3>
-        <p>
-          Generous selections prepared for family,
-          friends and guests to enjoy together.
-        </p>
-      </article>
+    <article class="service-card">
+      <div class="service-number">02</div>
+      <h3>Event Catering</h3>
+      <p>
+        Catering for celebrations, gatherings and special occasions.
+      </p>
+    </article>
 
-      <article class="service-card">
-        <div class="service-number">02</div>
-        <h3>Event Catering</h3>
-        <p>
-          Catering for celebrations, gatherings
-          and occasions worth making special.
-        </p>
-      </article>
+    <article class="service-card">
+      <div class="service-number">03</div>
+      <h3>Custom Orders</h3>
+      <p>
+        Personalised food selections for occasions that call for something special.
+      </p>
+    </article>
 
-      <article class="service-card">
-        <div class="service-number">03</div>
-        <h3>Custom Orders</h3>
-        <p>
-          Personalised food selections for occasions
-          that call for something a little different.
-        </p>
-      </article>
-    </div>
   </div>
 </section>
 
 <!-- MENU -->
 
 <section class="menu-section" id="menu">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">PREPARED WITH CARE</div>
-      <h2>The KAGINOLO menu.</h2>
-      <p>
-        Explore our available platter selections.
-        Our menu will continue to grow as new offerings are introduced.
-      </p>
-    </div>
+  <div class="section-heading">
+    <small>PREPARED WITH CARE</small>
+    <h2>The KAGINOLO menu.</h2>
 
-    <div class="menu-grid" id="platter-list">
-      <p class="menu-notice">Loading our menu...</p>
-    </div>
+    <p>
+      Explore our available platter selections.
+      New additions will be introduced as the collection grows.
+    </p>
   </div>
+
+  <div class="menu-grid" id="platter-list">
+    <p class="menu-notice">Loading our menu...</p>
+  </div>
+</section>
+
+<!-- WEEKLY SPECIALS -->
+
+<section class="specials-section" id="specials">
+
+  <div class="section-heading">
+    <small>AVAILABLE FOR A LIMITED TIME</small>
+    <h2>Our weekly specials.</h2>
+
+    <p>
+      Discover current KAGINOLO offers, thoughtfully prepared and beautifully served.
+    </p>
+  </div>
+
+  <div class="specials-grid" id="weekly-specials-list">
+    <p class="special-empty">Loading current specials...</p>
+  </div>
+
 </section>
 
 <!-- GALLERY -->
 
 <section class="gallery-section" id="gallery">
-  <div class="container">
-    <div class="section-heading">
-      <div class="eyebrow">A TASTE OF KAGINOLO</div>
-      <h2>Beautifully served.</h2>
-      <p>
-        A closer look at the food, preparation
-        and sharing experiences behind KAGINOLO.
-      </p>
+  <div class="section-heading">
+    <small>A TASTE OF KAGINOLO</small>
+    <h2>Beautifully served.</h2>
+
+    <p>
+      Food made to be enjoyed, shared and remembered.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+
+    <div class="gallery-item">
+      <img
+        src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+        alt="Freshly prepared food"
+        loading="lazy"
+        onerror="this.parentElement.classList.add('image-fallback')"
+      >
+      <div class="gallery-label">Fresh & Delicious</div>
     </div>
 
-    <div class="gallery-grid">
-      <div class="gallery-item">
-        <img
-          src="https://kaginolo-catering.netlify.app/IMG_1436.jpeg"
-          alt="KAGINOLO Family Meat Platter"
-          loading="lazy"
-        >
-        <div class="gallery-label">Made for Sharing</div>
-      </div>
-
-      <div class="gallery-item">
-        <img
-          src="https://kaginolo-catering.netlify.app/IMG_1436.jpeg"
-          alt="KAGINOLO platter presentation"
-          loading="lazy"
-        >
-        <div class="gallery-label">Prepared with Care</div>
-      </div>
-
-      <div class="gallery-item">
-        <img
-          src="https://kaginolo-catering.netlify.app/IMG_1436.jpeg"
-          alt="KAGINOLO catering selection"
-          loading="lazy"
-        >
-        <div class="gallery-label">Beautifully Served</div>
-      </div>
+    <div class="gallery-item">
+      <img
+        src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900"
+        alt="Grilled food selection"
+        loading="lazy"
+        onerror="this.parentElement.classList.add('image-fallback')"
+      >
+      <div class="gallery-label">Made for Sharing</div>
     </div>
+
+    <div class="gallery-item">
+      <img
+        src="https://images.unsplash.com/photo-1515003197210-e0cd7184f8b5?w=900"
+        alt="Beautifully prepared meal"
+        loading="lazy"
+        onerror="this.parentElement.classList.add('image-fallback')"
+      >
+      <div class="gallery-label">Beautifully Served</div>
+    </div>
+
   </div>
 </section>
 
@@ -1092,137 +818,143 @@ footer {
 
 <section class="delivery">
   <div class="eyebrow">SERVING YOUR AREA</div>
+
   <h2>Good food, delivered.</h2>
+
   <p>Delivery and collection available.</p>
+
   <p class="areas">PRETORIA · SOSHANGUVE · MIDRAND</p>
 </section>
 
 <!-- CUSTOMER ENQUIRIES -->
 
 <section class="contact" id="contact">
-  <div class="container">
-    <div class="contact-intro">
-      <div class="eyebrow">LET'S MAKE IT SPECIAL</div>
-      <h2>Let's talk catering.</h2>
-      <p>
-        Planning a gathering or looking for the perfect platter?
-        Send us your enquiry and let KAGINOLO help make
-        your occasion special.
-      </p>
-    </div>
 
-    <form id="enquiry-form" class="enquiry-form">
-      <div class="form-grid">
+  <div class="section-heading">
+    <small>LET'S MAKE IT SPECIAL</small>
+    <h2>Let's talk catering.</h2>
 
-        <div class="form-field">
-          <label for="customer_name">Full name *</label>
-          <input
-            id="customer_name"
-            name="customer_name"
-            type="text"
-            maxlength="100"
-            required
-          >
-        </div>
+    <p class="contact-copy">
+      Planning a gathering or looking for the perfect platter?
+      Send us your enquiry and let KAGINOLO help make your occasion special.
+    </p>
+  </div>
 
-        <div class="form-field">
-          <label for="contact_number">Phone number *</label>
-          <input
-            id="contact_number"
-            name="contact_number"
-            type="tel"
-            maxlength="30"
-            required
-          >
-        </div>
+  <form id="enquiry-form" class="enquiry-form">
 
-        <div class="form-field">
-          <label for="email">Email address</label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-          >
-        </div>
+    <div class="form-grid">
 
-        <div class="form-field">
-          <label for="event_date">Event / delivery date *</label>
-          <input
-            id="event_date"
-            name="event_date"
-            type="date"
-            required
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="guest_count">Number of guests</label>
-          <input
-            id="guest_count"
-            name="guest_count"
-            type="number"
-            min="1"
-          >
-        </div>
-
-        <div class="form-field">
-          <label for="service_type">What are you interested in? *</label>
-          <select
-            id="service_type"
-            name="service_type"
-            required
-          >
-            <option value="">Select an option</option>
-            <option value="Sharing Platters">Sharing Platters</option>
-            <option value="Event Catering">Event Catering</option>
-            <option value="Custom Order">Custom Order</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-
-        <div class="form-field full-width">
-          <label for="delivery_area">Delivery area *</label>
-          <input
-            id="delivery_area"
-            name="delivery_area"
-            type="text"
-            maxlength="150"
-            placeholder="e.g. Pretoria, Soshanguve, Midrand"
-            required
-          >
-        </div>
-
-        <div class="form-field full-width">
-          <label for="request_details">Tell us about your order</label>
-          <textarea
-            id="request_details"
-            name="request_details"
-            rows="5"
-            maxlength="2000"
-            placeholder="Tell us what you have in mind..."
-          ></textarea>
-        </div>
-
+      <div class="form-field">
+        <label for="customer_name">Full name *</label>
+        <input
+          id="customer_name"
+          name="customer_name"
+          type="text"
+          maxlength="100"
+          required
+        >
       </div>
 
-      <p class="delivery-notice">
-        <strong>PLEASE NOTE:</strong>
-        Delivery dates and preparation times are confirmed by
-        KAGINOLO according to your order and availability.
-        Please enquire in advance.
-      </p>
+      <div class="form-field">
+        <label for="contact_number">Phone number *</label>
+        <input
+          id="contact_number"
+          name="contact_number"
+          type="tel"
+          maxlength="30"
+          required
+        >
+      </div>
 
-      <button
-        type="submit"
-        class="button"
-        id="enquiry-submit"
-      >
-        SEND ENQUIRY
-      </button>
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+        >
+      </div>
 
-      <p id="enquiry-message" role="status" aria-live="polite"></p>
-    </form>
-  </div>
+      <div class="form-field">
+        <label for="event_date">Event / delivery date *</label>
+        <input
+          id="event_date"
+          name="event_date"
+          type="date"
+          required
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="guest_count">Number of guests</label>
+        <input
+          id="guest_count"
+          name="guest_count"
+          type="number"
+          min="1"
+        >
+      </div>
+
+      <div class="form-field">
+        <label for="service_type">What are you interested in? *</label>
+
+        <select
+          id="service_type"
+          name="service_type"
+          required
+        >
+          <option value="">Select an option</option>
+          <option value="Sharing Platters">Sharing Platters</option>
+          <option value="Event Catering">Event Catering</option>
+          <option value="Custom Order">Custom Order</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="form-field full-width">
+        <label for="delivery_area">Delivery area *</label>
+
+        <input
+          id="delivery_area"
+          name="delivery_area"
+          type="text"
+          maxlength="150"
+          placeholder="e.g. Pretoria, Soshanguve, Midrand"
+          required
+        >
+      </div>
+
+      <div class="form-field full-width">
+        <label for="request_details">Tell us about your order</label>
+
+        <textarea
+          id="request_details"
+          name="request_details"
+          rows="5"
+          maxlength="2000"
+          placeholder="Tell us what you have in mind..."
+        ></textarea>
+      </div>
+
+    </div>
+
+    <p class="delivery-notice">
+      <strong>PLEASE NOTE:</strong>
+      Delivery dates and preparation times are confirmed by KAGINOLO
+      according to your order and availability. Please enquire in advance.
+    </p>
+
+    <button
+      type="submit"
+      class="btn"
+      id="enquiry-submit"
+    >
+      SEND ENQUIRY
+    </button>
+
+    <p id="enquiry-message" role="status" aria-live="polite"></p>
+
+  </form>
 </section>
 
 </main>
@@ -1231,8 +963,8 @@ footer {
 
 <footer>
   <div class="footer-name">KAGINOLO</div>
+
   <div class="footer-sub">CATERING SOLUTION</div>
-  <div class="footer-line"></div>
 
   <div class="footer-areas">
     PRETORIA · SOSHANGUVE · MIDRAND
@@ -1247,11 +979,10 @@ footer {
   </div>
 </footer>
 
-<!-- SUPABASE CONNECTION -->
+<!-- SUPABASE -->
 
 <script>
-const SUPABASE_URL =
-  "https://psmsmscsfcaetyayqkty.supabase.co";
+const SUPABASE_URL = "https://psmsmscsfcaetyayqkty.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_nc6RlN8ZAEzEnGbw_u-oXg_J8Www63k";
@@ -1261,19 +992,21 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_PUBLISHABLE_KEY
 );
 
-/* LOAD PUBLISHED MENU */
+/* LOAD PUBLIC MENU */
 
-async function loadKaginoloPlatters() {
+async function loadKaginoloPlatters(){
+
   const platterList = document.getElementById("platter-list");
 
-  const { data, error } = await supabaseClient
+  const {data,error} = await supabaseClient
     .from("menu_items")
     .select("id,name,description,price,serves,image_url")
-    .eq("is_published", true)
-    .order("created_at", { ascending: false });
+    .eq("is_published",true)
+    .order("created_at",{ascending:false});
 
-  if (error) {
-    console.error("KAGINOLO menu error:", error.message);
+  if(error){
+
+    console.error("KAGINOLO menu error:",error.message);
 
     platterList.innerHTML =
       '<p class="menu-notice">Our menu is temporarily unavailable. Please contact us for enquiries.</p>';
@@ -1281,7 +1014,8 @@ async function loadKaginoloPlatters() {
     return;
   }
 
-  if (!data || data.length === 0) {
+  if(!data || data.length === 0){
+
     platterList.innerHTML =
       '<p class="menu-notice">Our menu collection is being updated. Please check back soon.</p>';
 
@@ -1291,81 +1025,183 @@ async function loadKaginoloPlatters() {
   platterList.innerHTML = "";
 
   data.forEach(item => {
+
     const card = document.createElement("article");
     card.className = "menu-card";
 
     const imageBox = document.createElement("div");
     imageBox.className = "menu-image";
 
-    if (item.image_url) {
+    if(item.image_url){
+
       const image = document.createElement("img");
 
       image.src = item.image_url;
       image.alt = item.name || "KAGINOLO platter";
       image.loading = "lazy";
 
-      image.onerror = function() {
+      image.onerror = function(){
         imageBox.innerHTML = "";
         imageBox.textContent = "KAGINOLO";
       };
 
       imageBox.appendChild(image);
-    } else {
+
+    }else{
+
       imageBox.textContent = "KAGINOLO";
+
     }
 
     const info = document.createElement("div");
     info.className = "menu-info";
 
-    const category = document.createElement("div");
-    category.className = "menu-category";
-    category.textContent = "KAGINOLO SELECTION";
-
     const name = document.createElement("h3");
     name.textContent = item.name || "KAGINOLO Platter";
 
     const description = document.createElement("p");
-    description.className = "menu-description";
     description.textContent = item.description || "";
 
-    info.append(category, name, description);
+    const serves = document.createElement("p");
 
-    if (item.serves) {
-      const serves = document.createElement("p");
-      serves.className = "menu-serves";
-      serves.textContent = "SERVES " + item.serves;
-      info.appendChild(serves);
-    }
+    serves.textContent = item.serves
+      ? "Serves " + item.serves
+      : "";
 
-    const bottom = document.createElement("div");
-    bottom.className = "menu-bottom";
+    info.append(name,description,serves);
 
-    if (item.price !== null && item.price !== undefined) {
+    if(item.price !== null && item.price !== undefined){
+
       const price = document.createElement("p");
+
       price.className = "menu-price";
       price.textContent = "R" + Number(item.price).toFixed(2);
-      bottom.appendChild(price);
+
+      info.appendChild(price);
+
     }
 
-    const enquiryLink = document.createElement("a");
-    enquiryLink.className = "button button-outline";
-    enquiryLink.href = "#contact";
-    enquiryLink.textContent = "ENQUIRE";
+    card.append(imageBox,info);
 
-    bottom.appendChild(enquiryLink);
-    info.appendChild(bottom);
-
-    card.append(imageBox, info);
     platterList.appendChild(card);
+
+  });
+
+}
+
+/* LOAD PUBLIC, ACTIVE WEEKLY SPECIALS */
+
+async function loadKaginoloSpecials(){
+
+  const container = document.getElementById("weekly-specials-list");
+
+  if(!container) return;
+
+  const now = new Date().toISOString();
+
+  const {data,error} = await supabaseClient
+    .from("weekly_specials")
+    .select("id,name,description,special_day,price,image_url,expires_at,created_at")
+    .eq("is_published",true)
+    .eq("is_members_only",false)
+    .or(`expires_at.is.null,expires_at.gt.${now}`)
+    .order("created_at",{ascending:false});
+
+  if(error){
+
+    console.error("KAGINOLO specials error:",error.message);
+
+    container.replaceChildren();
+
+    const notice = document.createElement("p");
+    notice.className = "special-empty";
+    notice.textContent =
+      "Our specials are temporarily unavailable. Please contact us for current offers.";
+
+    container.appendChild(notice);
+
+    return;
+  }
+
+  container.replaceChildren();
+
+  if(!data || data.length===0){
+
+    const notice = document.createElement("p");
+    notice.className = "special-empty";
+    notice.textContent =
+      "No weekly specials are available right now. Please check back soon.";
+
+    container.appendChild(notice);
+
+    return;
+  }
+
+  data.forEach(item=>{
+
+    const card = document.createElement("article");
+    card.className = "special-card";
+
+    if(item.image_url){
+
+      const img = document.createElement("img");
+
+      img.src = item.image_url;
+      img.alt = item.name || "KAGINOLO weekly special";
+      img.loading = "lazy";
+      img.onerror = ()=>img.remove();
+
+      card.appendChild(img);
+    }
+
+    const body = document.createElement("div");
+    body.className = "special-card-body";
+
+    const kicker = document.createElement("div");
+    kicker.className = "special-kicker";
+    kicker.textContent = item.special_day || "KAGINOLO SPECIAL";
+
+    const title = document.createElement("h3");
+    title.textContent = item.name || "KAGINOLO Special";
+
+    const description = document.createElement("p");
+    description.textContent = item.description || "";
+
+    body.append(kicker,title,description);
+
+    if(item.price!==null && item.price!==undefined){
+
+      const price = document.createElement("div");
+
+      price.className = "special-price";
+      price.textContent = "R" + Number(item.price).toFixed(2);
+
+      body.appendChild(price);
+    }
+
+    const enquire = document.createElement("a");
+
+    enquire.className = "btn";
+    enquire.href = "#contact";
+    enquire.textContent = "ENQUIRE";
+    enquire.style.marginTop = "18px";
+
+    body.appendChild(enquire);
+
+    card.appendChild(body);
+
+    container.appendChild(card);
   });
 }
 
-/* CUSTOMER ENQUIRY FORM */
+/* SUBMIT CUSTOMER ENQUIRY */
 
 const enquiryForm = document.getElementById("enquiry-form");
 
-if (enquiryForm) {
-  enquiryForm.addEventListener("submit", async (event) => {
+if(enquiryForm){
+
+  enquiryForm.addEventListener("submit",async(event)=>{
+
     event.preventDefault();
 
     const submitButton =
@@ -1378,12 +1214,14 @@ if (enquiryForm) {
     submitButton.textContent = "SENDING...";
     message.textContent = "";
 
-    try {
+    try{
+
       const formData = new FormData(enquiryForm);
 
       const rawGuestCount = formData.get("guest_count");
 
       const enquiry = {
+
         customer_name:
           String(formData.get("customer_name") || "").trim(),
 
@@ -1408,14 +1246,15 @@ if (enquiryForm) {
         request_details:
           String(formData.get("request_details") || "").trim() || null,
 
-        status: "new"
+        status:"new"
+
       };
 
-      const { error } = await supabaseClient
+      const {error} = await supabaseClient
         .from("customer_enquiries")
         .insert(enquiry);
 
-      if (error) {
+      if(error){
         throw error;
       }
 
@@ -1424,21 +1263,30 @@ if (enquiryForm) {
       message.textContent =
         "Thank you! Your enquiry has been received. KAGINOLO will contact you to confirm availability and delivery.";
 
-    } catch (error) {
-      console.error("Enquiry submission failed:", error);
+    }catch(error){
+
+      console.error(
+        "Enquiry submission failed:",
+        error
+      );
 
       message.textContent =
         "Sorry, we couldn't send your enquiry. Please try again or contact us directly.";
+
     }
 
     submitButton.disabled = false;
     submitButton.textContent = "SEND ENQUIRY";
+
   });
+
 }
 
 /* START WEBSITE */
 
 loadKaginoloPlatters();
+loadKaginoloSpecials();
+
 </script>
 
 </body>
